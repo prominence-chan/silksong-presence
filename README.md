@@ -5,7 +5,8 @@ Discord Rich Presence for Hollow Knight: Silksong (BepInEx 5). Shows:
 - **area** — the game's own localised region name (e.g. "Bone Bottom", "Deep Docks"), from the scene's `MapZone`
 - **boss** — "Fighting &lt;boss&gt;" while a boss title card has been shown and the boss is alive
 - **elapsed time** for the current session (restarts whenever a save is loaded)
-- **mode** — Normal / Steel Soul / Steel Soul (shattered) / Boss Rush (small icon + tooltip)
+- **mode** — small icon = the game's own save-slot mode emblem (red disc = normal, black disc = Steel Soul),
+  tooltip = mode name; non-normal modes are also appended to the text ("Act 1 · 0% · Steel Soul")
 - **act** (1–3) and **completion %** (as of the last save, same number the save menu shows)
 - **co-op** — "co-op · N players" when SSMP is connected (read via reflection, SSMP optional)
 
@@ -30,7 +31,8 @@ the payload changes, at most once per 5s.
    ```
 
    The Discord application needs Rich Presence art assets named `silksong` (large), `normal` and
-   `steelsoul` (small). Source images are in `art/`.
+   `steelsoul` (small). Source images are in `art/` (the small ones are the `mode_select__0003_standard_tiny`
+   / `mode_select__0000_ss_tiny` sprites from the game's `menu.spriteatlas` bundle, padded to 512² on transparent).
 3. Discord desktop must be running with *Settings → Activity Privacy → Share your activity* on.
 
 Every payload sent is logged to `BepInEx/plugins/SilksongPresence/presence-debug.log`

@@ -29,11 +29,12 @@ namespace SilksongPresence
             else
             {
                 details = Boss != null ? "Fighting " + Boss : Area;
-                state = string.Join(" · ", new[] { Boss != null ? Area : null, "Act " + Act, Percent + "%", Coop }.Where(s => s != null));
+                state = string.Join(" · ", new[] { Boss != null ? Area : null, "Act " + Act, Percent + "%", Mode != "Normal" ? Mode : null, Coop }.Where(s => s != null));
                 large = Area;
             }
-            string small = Mode == "Normal" ? "normal" : "steelsoul";
-            string smallText = InMenu ? null : Mode + " · " + Percent + "% · Act " + Act;
+            // the game's own save-slot mode emblems (art/normal.png, art/steelsoul.png)
+            string small = Mode.StartsWith("Steel Soul") ? "steelsoul" : "normal";
+            string smallText = InMenu ? null : Mode;
             return "{"
                 + "\"details\":" + Json.Str(Clip(details))
                 + (state != null ? ",\"state\":" + Json.Str(Clip(state)) : "")
