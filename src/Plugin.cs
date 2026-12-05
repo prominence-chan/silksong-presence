@@ -12,7 +12,7 @@ namespace SilksongPresence
     [BepInPlugin("com.yufan.silksongpresence", "Silksong Presence", "1.0.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
-        public const string DefaultClientId = "REPLACE_ME";
+        public const string DefaultClientId = "1578725167696183326";
 
         private static Plugin _self;
         private static ManualLogSource _log;

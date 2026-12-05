@@ -57,5 +57,5 @@ dotnet build -c Release   # -> bin/Release/netstandard2.1/SilksongPresence.dll
 | mode | `PlayerData.permadeathMode` (`On` = Steel Soul), `PlayerData.bossRushMode` |
 | act | `PlayerData.blackThreadWorld` → 3, `act2Started` → 2, else 1 |
 | % | `PlayerData.completionPercentage` |
-| session | reset when leaving `Menu_Title` or when `PlayerData.profileID` changes |
+| session | reset when leaving the main menu into a save |
 | co-op | `SSMPPlugin._gameManager._clientManager` → `_netClient.IsConnected`, `Players.Count + 1` |

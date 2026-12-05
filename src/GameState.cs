@@ -54,7 +54,6 @@ namespace SilksongPresence
         private readonly long _launched = Now();
         private long _sessionStart;
         private bool _wasInMenu = true;
-        private int _profile = -1;
         private int _zoneCacheVersion = -1;
         private string _zoneName;
 
@@ -70,11 +69,10 @@ namespace SilksongPresence
             }
 
             PlayerData pd = gm.playerData;
-            if (_wasInMenu || pd.profileID != _profile)
+            if (_wasInMenu)
             {
-                _sessionStart = Now();  // loaded (or switched) a save: restart the session clock
+                _sessionStart = Now();  // every save load passes through the menu: restart the session clock
                 _wasInMenu = false;
-                _profile = pd.profileID;
             }
 
             BossTracker.Update(scene);
