@@ -18,7 +18,7 @@ the payload changes, at most once per 5s.
 ## Install
 
 1. Copy `SilksongPresence.dll` to `<game>/BepInEx/plugins/SilksongPresence/`.
-2. Launch the game once; it creates `BepInEx/config/com.yufan.silksongpresence.cfg`:
+2. Launch the game once; it creates `BepInEx/config/com.prominence-chan.silksongpresence.cfg`:
 
    ```ini
    [Discord]
@@ -31,8 +31,9 @@ the payload changes, at most once per 5s.
    ```
 
    The Discord application needs Rich Presence art assets named `silksong` (large), `normal` and
-   `steelsoul` (small). Source images are in `art/` (the small ones are the `mode_select__0003_standard_tiny`
-   / `mode_select__0000_ss_tiny` sprites from the game's `menu.spriteatlas` bundle, padded to 512² on transparent).
+   `steelsoul` (small). The art isn't in this repo (it's the game's own art): use the game icon for `silksong`, and for the small ones
+   extract the `mode_select__0003_standard_tiny` / `mode_select__0000_ss_tiny` sprites from the game's
+   `menu.spriteatlas` bundle (e.g. with UnityPy) and pad them to 512² on transparent.
 3. Discord desktop must be running with *Settings → Activity Privacy → Share your activity* on.
 
 Every payload sent is logged to `BepInEx/plugins/SilksongPresence/presence-debug.log`
@@ -61,3 +62,7 @@ dotnet build -c Release   # -> bin/Release/netstandard2.1/SilksongPresence.dll
 | % | `PlayerData.completionPercentage` |
 | session | reset when leaving the main menu into a save |
 | co-op | `SSMPPlugin._gameManager._clientManager` → `_netClient.IsConnected`, `Players.Count + 1` |
+
+## License
+
+MIT. Not affiliated with Team Cherry.

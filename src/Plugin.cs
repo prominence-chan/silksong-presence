@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 namespace SilksongPresence
 {
-    [BepInPlugin("com.yufan.silksongpresence", "Silksong Presence", "1.0.0")]
+    [BepInPlugin("com.prominence-chan.silksongpresence", "Silksong Presence", "1.0.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string DefaultClientId = "1578725167696183326";
