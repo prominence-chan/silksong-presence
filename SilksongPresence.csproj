@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>SilksongPresence</AssemblyName>
+    <RootNamespace>SilksongPresence</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.0.0</Version>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <!-- game + BepInEx DLLs copied from the install, compile-time only (see README) -->
+    <GameLib Condition="'$(GameLib)' == ''">$(MSBuildThisFileDirectory)lib</GameLib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameLib)/BepInEx.dll" Private="false" />
+    <Reference Include="$(GameLib)/0Harmony.dll" Private="false" />
+    <Reference Include="$(GameLib)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(GameLib)/PlayMaker.dll" Private="false" />
+    <Reference Include="$(GameLib)/TeamCherry.Localization.dll" Private="false" />
+    <Reference Include="$(GameLib)/Mono.Posix.dll" Private="false" />
+    <Reference Include="$(GameLib)/UnityEngine.dll" Private="false" />
+    <Reference Include="$(GameLib)/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
